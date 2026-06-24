@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบเบิกจ่ายวัสดุสำหรับหน่วยงาน | Department Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="brand" target="_parent">
+      <div class="brand-icon">🏥</div>
+      <div>
+        <div class="brand-name">ระบบเบิกจ่ายเวชภัณฑ์</div>
+        <div style="font-size: 0.75rem; color: var(--text-muted);">ฝั่งหน่วยงานขอเบิก (Department Portal)</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span class="form-label" style="margin-bottom: 0;">หน่วยงานปัจจุบัน:</span>
+        <select id="current-dept-select" class="form-control" style="width: auto; padding: 0.375rem 2rem 0.375rem 0.75rem;">
+          <option value="ER">ER - แผนกฉุกเฉิน</option>
+          <option value="LR">LR - ห้องคลอด</option>
+          <option value="IPD">IPD - หอผู้ป่วยใน</option>
+          <option value="OPD">OPD - แผนกผู้ป่วยนอก</option>
+          <option value="ส่งเสริม">ส่งเสริม - ฝ่ายส่งเสริมสุขภาพ</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 1.5rem;">
+    <!-- Notification Enablement Warning -->
+    <div id="audio-enable-banner" style="background: var(--primary-light); color: var(--primary-hover); padding: 0.75rem 1rem; border-radius: var(--radius); margin-bottom: 1.5rem; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center;">
+      <span>💡 กดคลิกที่ส่วนใดส่วนหนึ่งของหน้าจอนี้เพื่ออนุญาตให้เปิดสัญญาณเสียงเตือนเมื่อสถานะคำขอเบิกของคุณได้รับการอัปเดต</span>
+      <button class="btn btn-primary btn-sm" onclick="this.parentNode.remove()">ตกลง</button>
+    </div>
+
+    <div class="content-layout">
+      <!-- Left Column: Catalog & Order Form -->
+      <div>
+        <div class="card mb-4">
+          <div class="card-title-bar">
+            <h2>กรอกข้อมูลใบเบิกวัสดุ</h2>
+            <div id="request-date-display" class="text-muted" style="font-size: 0.9rem;"></div>
+          </div>
+          
+          <form id="requisition-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="requester-name">ชื่อผู้เบิก (Requester) <span class="text-danger">*</span></label>
+                <input type="text" id="requester-name" class="form-control" placeholder="กรอกชื่อ-นามสกุล ผู้ทำรายการเบิก" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="receiver-name">ชื่อผู้รับของเบิก (Receiver) <span class="text-danger">*</span></label>
+                <input type="text" id="receiver-name" class="form-control" placeholder="กรอกชื่อ-นามสกุล ผู้ที่จะมารับของ" required>
+              </div>
+            </div>
+            
+            <div class="form-row" style="grid-template-columns: 2fr 1fr;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="requisition-date">วันที่ต้องการเบิก <span class="text-danger">*</span></label>
+                <input type="date" id="requisition-date" class="form-control" required>
+              </div>
+              <div class="form-group" style="margin-bottom: 0; display: flex; align-items: flex-end;">
+                <!-- Filled via current-dept-select -->
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title-bar">
+            <h2>ค้นหาและเลือกวัสดุอุปกรณ์</h2>
+            <input type="text" id="catalog-search" class="form-control" placeholder="🔍 ค้นหาเวชภัณฑ์..." style="width: 250px;">
+          </div>
+          
+          <!-- Catalog Grid -->
+          <div class="catalog-grid" id="catalog-container">
+            <!-- Catalog items will be injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Shopping Cart -->
+      <div class="card" style="position: sticky; top: 94px;">
+        <div class="card-title-bar">
+          <h2>ตะกร้าเบิกเวชภัณฑ์</h2>
+          <span class="badge badge-dept" id="cart-count">0 รายการ</span>
+        </div>
+        
+        <div class="cart-list" id="cart-container">
+          <!-- Cart items injected here -->
+          <div class="cart-empty">ยังไม่มีสินค้าในตะกร้า<br>กรุณาเลือกวัสดุด้านซ้าย</div>
+        </div>
+
+        <div style="border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem;">
+          <button id="submit-req-btn" class="btn btn-primary" style="width: 100%;" disabled>
+            📤 ส่งใบเสนอเบิกวัสดุ
+          </button>
+          <button id="clear-cart-btn" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 0.5rem;" onclick="clearCart()">
+            ล้างตะกร้า
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom: Requisition History -->
+    <div class="card mt-4">
+      <div class="card-title-bar">
+        <h2>ประวัติการเบิกจ่ายของแผนก <span id="history-dept-name">ER</span></h2>
+        <span class="text-muted" style="font-size: 0.85rem;">(อัปเดตเรียลไทม์เมื่อเจ้าหน้าที่คลังตรวจสอบ)</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table" id="history-table">
+          <thead>
+            <tr>
+              <th>วันที่เบิก</th>
+              <th>เลขที่ใบเบิก</th>
+              <th>ชื่อผู้เบิก</th>
+              <th>ผู้รับของ</th>
+              <th>รายการสิ่งของที่เบิก</th>
+              <th class="text-center">สถานะ</th>
+              <th class="text-right">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="history-list">
+            <!-- History items will be injected here -->
+            <tr>
+              <td colspan="7" class="text-center text-muted" style="padding: 2rem;">ไม่มีประวัติการส่งใบเบิกในแผนกนี้</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal for Request Details -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">รายละเอียดใบเบิกวัสดุ</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal()" style="padding: 0.25rem 0.5rem; font-size: 1.2rem; border: none;">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Details injected here -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/department.js"></script>
+</body>
+</html>

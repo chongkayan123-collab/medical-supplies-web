@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบเบิกจ่ายวัสดุทางการแพทย์ | Medical Supplies Requisition System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">🏥</div>
+      <div>
+        <div class="brand-name">ระบบเบิกจ่ายเวชภัณฑ์</div>
+        <div style="font-size: 0.75rem; color: var(--text-muted);">Medical Supplies Requisition</div>
+      </div>
+    </a>
+    <div class="nav-links">
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="text-center" style="margin-top: 3rem;">
+      <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--secondary);">ระบบเบิกจ่ายวัสดุวิทยาศาสตร์การแพทย์</h1>
+      <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+        เว็บแอปพลิเคชันสำหรับส่งคำขอเบิกเวชภัณฑ์จากแต่ละหน่วยงานแบบเรียลไทม์ 
+        พร้อมระบบแจ้งเตือนแบบมีเสียงและข้อความเตือนทันทีเมื่อมีคำขอใหม่เข้ามา
+      </p>
+    </div>
+
+    <div class="landing-grid">
+      <!-- Card 1: Department Portal -->
+      <div class="card landing-card">
+        <div>
+          <div class="landing-icon">📦</div>
+          <h3>ระบบเบิกจ่ายสำหรับหน่วยงาน</h3>
+          <p class="landing-desc">สำหรับแผนกต่างๆ (ER, LR, IPD, OPD, ส่งเสริม) เพื่อส่งคำขอเบิก ตรวจสอบจำนวนคงคลัง และดูสถานะประวัติการเบิกจ่าย</p>
+        </div>
+        <a href="department.html" class="btn btn-primary" style="width: 100%;">เปิดหน้าจอเบิกของ &rarr;</a>
+      </div>
+
+      <!-- Card 2: Storekeeper Portal -->
+      <div class="card landing-card">
+        <div>
+          <div class="landing-icon">🖥️</div>
+          <h3>ผู้รับผิดชอบคลัง (Storekeeper)</h3>
+          <p class="landing-desc">แดชบอร์ดภาพรวมคลังสินค้า ตารางพิจารณาอนุมัติ/ปฏิเสธคำขอเบิกจากทุกแผนก พร้อมรับการแจ้งเตือนเสียงและข้อความแบบเรียลไทม์</p>
+        </div>
+        <a href="storekeeper.html" class="btn btn-primary" style="width: 100%;">เปิดแดชบอร์ดจัดการคลัง &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="text-center" style="margin-top: 5rem; padding: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem;">
+    ระบบเบิกจ่ายวัสดุทางการแพทย์ &copy; 2026. พัฒนาด้วยเทคโนโลยี LocalStorage Cross-Tab Synchronization & Web Audio API
+  </footer>
+
+  <script src="js/db.js"></script>
+  <script src="js/notifications.js"></script>
+  <script>
+    function handleReset() {
+      if (confirm('คุณต้องการรีเซ็ตข้อมูลคลังพัสดุและรายการเบิกจ่ายกลับเป็นค่าเริ่มต้นทั้งหมดใช่หรือไม่?')) {
+        resetDB();
+        ToastNotification.show('รีเซ็ตสำเร็จ', 'ข้อมูลระบบถูกรีเซ็ตกลับเป็นค่าเริ่มต้นแล้ว', 'success');
+      }
+    }
+  </script>
+</body>
+</html>
